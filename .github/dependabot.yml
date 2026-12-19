@@ -4,6 +4,17 @@ updates:
     directory: "/pi"
     schedule:
       interval: "weekly"
+    ignore:
+      # pi/requirements.txt uses python_version-gated numpy lines; block major/minor
+      # bumps so Dependabot cannot repeat PR #1 (breaking Python 3.10/3.11).
+      - dependency-name: "numpy"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+      # Guard unmarkered opencv-python from major bumps that may drop Python 3.10.
+      - dependency-name: "opencv-python"
+        update-types:
+          - "version-update:semver-major"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
